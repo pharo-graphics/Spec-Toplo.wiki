@@ -24,9 +24,7 @@ For development, this script may be convenient:
 } do: [ :repoName |
 	IceRepository registry
 		select: [ :each | each name asLowercase = repoName ]
-		thenDo:[ :each |
-			(each branchNamed: 'dev') checkout.
-			each fetch; pull ] ]
+		thenDo: [ :each | (each branchNamed: 'dev') checkout. each fetch; pull ] ]
 displayingProgress: [ :each | each ].
 
 "Add personal token"
@@ -37,7 +35,7 @@ IceCredentialStore current
 		yourself) 
 	forHostname: 'github.com'.
 
-"Lock Toplo dev, which transitively locks deps"
+"Lock Toplo:dev, which transitively locks Album, Bloc, etc."
 Metacello new
 	baseline: 'Toplo';
 	repository: 'github://pharo-graphics/Toplo:dev/src';
