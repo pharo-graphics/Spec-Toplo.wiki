@@ -13,25 +13,25 @@ Add this project to your Baseline with:
 spec baseline: 'SpecToplo' with: [ spec repository: 'github://pharo-graphics/SpecToplo:v0.2.0/src' ].
 ```
 
-For development, this script may be convenient:
+For development, this script may be convenient to be executed after loading https://github.com/pharo-graphics/BlocBenchs:
 ```smalltalk
 {
 	'alexandrie'.
 	'bloc'.
 	'album'.
 	'toplo'.
-	'spec-toplo'.
 } do: [ :repoName |
 	IceRepository registry
 		select: [ :each | each name asLowercase = repoName ]
 		thenDo: [ :each | (each branchNamed: 'dev') checkout. each fetch; pull ] ]
 displayingProgress: [ :each | each ].
 
-"Lock Toplo:dev, which transitively locks Album, Bloc, etc."
-Metacello new
-	baseline: 'Toplo';
-	repository: 'github://pharo-graphics/Toplo:dev/src';
-	lock.
+"Lock dev branches"
+#(Toplo Album Bloc Alexandrie) do: [ :each |
+	Metacello new
+		baseline: each;
+		repository: ('github://pharo-graphics/{1}:dev/src' format: { each });
+		lock ].
 
 "Load Spec-Toplo:dev"
 Metacello new
