@@ -10,7 +10,7 @@ Metacello new
 Add this project to your Baseline with:
 
 ```smalltalk
-spec baseline: 'SpecToplo' with: [ spec repository: 'github://pharo-graphics/Spec-Toplo:v0.6.0/src' ].
+spec baseline: 'SpecToplo' with: [ spec repository: 'github://pharo-graphics/Spec-Toplo:v0.8.0/src' ].
 ```
 
 For development, this script may be convenient to be executed after loading https://github.com/pharo-graphics/BlocBenchs:
