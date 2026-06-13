@@ -20,6 +20,7 @@ For development, this script may be convenient to be executed after load:
 	'bloc'.
 	'album'.
 	'toplo'.
+	'spec-toplo'.
 } do: [ :repoName |
 	IceRepository registry
 		select: [ :each | each name asLowercase = repoName ]
